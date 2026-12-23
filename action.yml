@@ -1,0 +1,28 @@
+name: "StepGuard — Jira Automation Cost & Secret Gate"
+description: "Audit exported Jira Automation rules in CI for step burn, loop risk, and leaked secrets."
+branding:
+  icon: "shield"
+  color: "orange"
+inputs:
+  file:
+    description: "Path to exported Jira Automation rules JSON file"
+    required: true
+  monthly_issue_events:
+    description: "Estimated monthly issue events for step-cost projection"
+    required: false
+    default: "50000"
+  usd_per_10k_steps:
+    description: "USD cost per 10,000 automation steps for savings projection"
+    required: false
+    default: "1.0"
+  fail_on_errors:
+    description: "Fail CI if critical errors (e.g. leaked secrets) are detected"
+    required: false
+    default: "true"
+  endpoint:
+    description: "StepGuard API endpoint"
+    required: false
+    default: "https://stepguard.tanssor.com/api/audit"
+runs:
+  using: "node20"
+  main: "index.mjs"
